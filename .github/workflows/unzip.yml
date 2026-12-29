@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      workflows: write
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o *.zip || true
@@ -15,9 +16,5 @@ jobs:
               rm -rf "$d"
             fi
           done
-      - run: |
-          git config user.name "faizi"
-          git config user.email "faizi@faizi.com"
-          git add .
-          git commit -m "unzip" || true
-          git p
+      - run: git config user.name "faizi" && git config user.email "faizi@faizi.com" && git add . && git commit -m "unzip" || true
+      - run: git push
