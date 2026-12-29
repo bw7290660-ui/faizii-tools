@@ -20,4 +20,4 @@ jobs:
           git config user.email "faizi@faizi.com"
           git add .
           git commit -m "unzip" || true
-          git push
+          git p
